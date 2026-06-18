@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doha Jaafari — CV UX/UI Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0b0b0b;
+      --surface:  #141414;
+      --border:   #222;
+      --lime:     #c9f135;
+      --white:    #f2f2f2;
+      --muted:    #777;
+      --muted2:   #aaa;
+      --font-display: 'Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── TOP BAR ─── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(11,11,11,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-back {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .topbar-back:hover { color: var(--lime); }
+    .topbar-back::before {
+      content: '←';
+      font-size: 14px;
+    }
+
+    .topbar-logo {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .topbar-logo span { color: var(--lime); }
+
+    .topbar-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0b0b0b;
+      background: var(--lime);
+      padding: 8px 18px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+    .topbar-dl:hover { opacity: 0.85; }
+
+    /* ─── PAGE ─── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 120px 40px 96px;
+    }
+
+    /* ─── HEADER ─── */
+    header { margin-bottom: 72px; }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-body);
+      font-size: clamp(48px, 8vw, 72px);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    h1 .italic {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--lime);
+      display: block;
+      font-size: clamp(52px, 9vw, 80px);
+    }
+
+    .tagline {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--muted2);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    /* contact */
+    .contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-end;
+      padding-top: 8px;
+    }
+
+    .contacts a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted2);
+      text-decoration: none;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    .contacts a:hover { color: var(--lime); }
+
+    .contacts a .ico {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--lime);
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 24px;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      color: var(--muted2);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .badge .blink {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+    }
+
+    /* ─── SECTION HEADING ─── */
+    .sh {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .sh-word {
+      font-family: var(--font-body);
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .sh-accent {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--lime);
+    }
+
+    .sh-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── PROFIL ─── */
+    .profil p {
+      font-size: 14.5px;
+      color: var(--muted2);
+      line-height: 1.85;
+      max-width: 680px;
+    }
+
+    /* ─── XP ─── */
+    .xp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .xp-item {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0 32px;
+    }
+
+    .xp-item:first-child { padding-top: 0; }
+
+    .xp-company {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--lime);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .xp-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      line-height: 1.7;
+      font-family: var(--font-mono);
+    }
+
+    .xp-role {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .xp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .xp-bullets li {
+      font-size: 13.5px;
+      color: var(--muted2);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .xp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--lime);
+      font-size: 11px;
+      top: 3px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 400;
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+    }
+
+    /* ─── BOTTOM GRID ─── */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+    }
+
+    .skill-block { margin-bottom: 28px; }
+
+    .skill-cat {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 10px;
+      opacity: 0.85;
+    }
+
+    /* ─── FORMATION ─── */
+    .edu-list { display: flex; flex-direction: column; gap: 0; }
+
+    .edu-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item:first-child { padding-top: 0; }
+    .edu-item:last-child { border-bottom: none; }
+
+    .edu-year {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .edu-degree {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .edu-school {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--lime);
+    }
+
+    /* ─── LANGUES ─── */
+    .lang-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+
+    .lang-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lang-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .lang-level-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .lseg {
+      height: 2px;
+      width: 28px;
+      background: var(--border);
+      border-radius: 1px;
+    }
+
+    .lseg.on { background: var(--lime); }
+
+    /* ─── CERTIFS / SOFT ─── */
+    .list-plain {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .list-plain li {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted2);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .list-plain li::before {
+      content: '';
+      display: block;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--lime);
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-id {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-links { display: flex; gap: 20px; }
+
+    .footer-links a {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--lime); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 700px) {
+      .topbar { padding: 14px 20px; }
+      .topbar-dl { display: none; }
+      .page { padding: 90px 20px 64px; }
+      .header-top { flex-direction: column; gap: 24px; }
+      .contacts { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+      .xp-item { grid-template-columns: 1fr; gap: 8px; }
+      .bottom-grid { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <a href="index.html" class="topbar-back">Retour au portfolio</a>
+    <a href="index.html" class="topbar-logo">Doha<span>.</span></a>
+    <a href="CV doha jaafari.pdf" class="topbar-dl" download>↓ Télécharger PDF</a>
+  </div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="name-block">
+        <p class="eyebrow">UX/UI Designer · Alternance sept. 2026</p>
+        <h1>
+          Doha
+          <span class="italic">Jaafari.</span>
+        </h1>
+        <p class="tagline">Master Numérique : Enjeux & Technologies · Paris 8<br/>Product Design · UX/UI · Expériences Digitales</p>
+        <div class="badge">
+          <span class="blink"></span>
+          Disponible en alternance — septembre 2026
+        </div>
+      </div>
+      <div class="contacts">
+        <a href="mailto:dohajaafari04@gmail.com"><span class="ico"></span>dohajaafari04@gmail.com</a>
+        <a href="tel:+33766605798"><span class="ico"></span>+33 7 66 60 57 98</a>
+        <a href="#"><span class="ico"></span>Charleville-Mézières, France</a>
+        <a href="#"><span class="ico"></span>Portfolio →</a>
+        <a href="#"><span class="ico"></span>LinkedIn →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROFIL -->
+  <section class="profil">
+    <div class="sh">
+      <span class="sh-word">Profil <span class="sh-accent">hybride.</span></span>
+      <span class="sh-line"></span>
+    </div>
+    <p>Étudiante admise en Master Numérique : Enjeux et Technologies à l'Université Paris 8. Formée en UX Design avec plusieurs expériences en conception d'interfaces, recherche utilisateur et prototypage. Je recherche une alternance à partir de septembre 2026 dans les domaines du Product Design, UX/UI ou des expériences digitales.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPÉRIENCES -->
+  <section>
+    <div class="sh">
+      <span class="sh-word">Expériences <span class="sh-accent">récentes.</span></span>
+      <span class="sh-line"></span>
+    </div>
+    <div class="xp-list">
+
+      <div class="xp-item">
+        <div class="xp-left">
+          <div class="xp-company">Douanes & Impôts Indirects</div>
+          <div class="xp-meta">Mars – Mai 2025<br/>3 mois · Rabat, Maroc</div>
+        </div>
+        <div class="xp-right">
+          <div class="xp-role">Stage — UX/UI Designer</div>
+          <ul class="xp-bullets">
+            <li>Conception d'un jeu éducatif interactif pour un dispositif muséal destiné au jeune public</li>
+            <li>Recherche utilisateur : analyse des besoins et définition des scénarios d'usage</li>
+            <li>Conception de wireframes, prototypes interactifs et animations UI</li>
+            <li>Optimisation de l'UX pour améliorer l'engagement du public enfant</li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Figma</span><span class="pill">UX Research</span><span class="pill">Wireframing</span><span class="pill">Prototyping</span><span class="pill">UI Animation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-left">
+          <div class="xp-company">Arlog Conseil</div>
+          <div class="xp-meta">3 mois · France</div>
+        </div>
+        <div class="xp-right">
+          <div class="xp-role">Stage — UX/UI Designer</div>
+          <ul class="xp-bullets">
+            <li>Refonte complète du site web : audit UX, benchmark concurrentiel, nouvelles interfaces</li>
+            <li>Recherche utilisateur : interviews, personas, user journey mapping</li>
+            <li>Prototypes haute fidélité en collaboration avec les parties prenantes</li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Figma</span><span class="pill">UX Research</span><span class="pill">Wireframing</span><span class="pill">Prototyping</span><span class="pill">UI Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-left">
+          <div class="xp-company">IT Consulting</div>
+          <div class="xp-meta">Juin – Juil. 2024<br/>2 mois · Temara, Maroc</div>
+        </div>
+        <div class="xp-right">
+          <div class="xp-role">Stage — UX/UI Designer</div>
+          <ul class="xp-bullets">
+            <li>Refonte d'un site institutionnel selon une approche centrée utilisateur</li>
+            <li>Wireframes et maquettes UI pour optimiser l'expérience</li>
+            <li>Analyse des besoins et recommandations ergonomiques</li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Figma</span><span class="pill">UX Research</span><span class="pill">Wireframing</span><span class="pill">UI Design</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJETS -->
+  <section>
+    <div class="sh">
+      <span class="sh-word">Projets <span class="sh-accent">notables.</span></span>
+      <span class="sh-line"></span>
+    </div>
+    <div class="xp-list">
+
+      <div class="xp-item">
+        <div class="xp-left">
+          <div class="xp-company">Healing Haven</div>
+          <div class="xp-meta">Projet freelance · équipe<br/>2024 / 2025</div>
+        </div>
+        <div class="xp-right">
+          <div class="xp-role">Plateforme santé mentale</div>
+          <ul class="xp-bullets">
+            <li>Conception UX/UI d'une plateforme web dédiée au bien-être mental</li>
+            <li>Recherche utilisateur, wireframes et prototypes interactifs</li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Figma</span><span class="pill">UX Research</span><span class="pill">Wireframing</span><span class="pill">Prototyping</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-left">
+          <div class="xp-company">Thrifties</div>
+          <div class="xp-meta">Projet personnel<br/>2024 – présent</div>
+        </div>
+        <div class="xp-right">
+          <div class="xp-role">E-commerce seconde main</div>
+          <ul class="xp-bullets">
+            <li>Conception & développement d'un e-commerce issu d'un projet Instagram</li>
+            <li>UX/UI complète : recherche, wireframes, prototypes, tests d'usabilité</li>
+            <li>Intégration front-end et mise en ligne</li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Figma</span><span class="pill">HTML/CSS</span><span class="pill">JavaScript</span><span class="pill">WordPress</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GRILLE BAS DE PAGE -->
+  <div class="bottom-grid">
+
+    <!-- COLONNE GAUCHE : COMPÉTENCES -->
+    <div>
+      <div class="sh" style="margin-bottom:28px;">
+        <span class="sh-word">Outils <span class="sh-accent">&amp; expertises.</span></span>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">UX Design &amp; Research</div>
+        <div class="pills">
+          <span class="pill">User Research</span><span class="pill">Personas</span><span class="pill">User Journey</span><span class="pill">Usability Testing</span><span class="pill">Architecture info</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Outils UX/UI</div>
+        <div class="pills">
+          <span class="pill">Figma</span><span class="pill">FigJam</span><span class="pill">Adobe XD</span><span class="pill">Framer</span><span class="pill">Webflow</span><span class="pill">Maze</span><span class="pill">Miro</span><span class="pill">Notion</span><span class="pill">Photoshop</span><span class="pill">Illustrator</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Développement Web</div>
+        <div class="pills">
+          <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill">WordPress</span><span class="pill">Google Analytics</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Gestion de projet</div>
+        <div class="pills">
+          <span class="pill">Agile / Scrum</span><span class="pill">Trello</span><span class="pill">Notion</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Soft skills</div>
+        <ul class="list-plain">
+          <li>Esprit analytique et créatif</li>
+          <li>Rigueur et autonomie</li>
+          <li>Sens de la communication</li>
+          <li>Résolution de problèmes</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- COLONNE DROITE -->
+    <div>
+      <!-- FORMATION -->
+      <div class="sh" style="margin-bottom:20px;">
+        <span class="sh-word" style="font-size:20px;">Formation.</span>
+      </div>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div class="edu-year">2026 / 2027</div>
+          <div class="edu-degree">Master Numérique : Enjeux et Technologies</div>
+          <div class="edu-school">Université Paris 8 Vincennes–Saint-Denis</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">Sept 2025 – Juin 2026</div>
+          <div class="edu-degree">Licence Pro — Métiers du Numérique</div>
+          <div class="edu-school">Université de Reims Champagne-Ardenne</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">Sept 2024 – Juin 2025</div>
+          <div class="edu-degree">Diplôme en UX Design</div>
+          <div class="edu-school">ISMO — Rabat</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">Sept 2023 – Juin 2024</div>
+          <div class="edu-degree">1ère année Digital Design</div>
+          <div class="edu-school">ISMO — Rabat</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">2022 / 2023</div>
+          <div class="edu-degree">Baccalauréat Sciences Physiques</div>
+          <div class="edu-school">Lycée Salmane Al Farissi — Temara</div>
+        </div>
+      </div>
+
+      <div style="height:32px;"></div>
+
+      <!-- LANGUES -->
+      <div class="sh" style="margin-bottom:16px;">
+        <span class="sh-word" style="font-size:20px;">Langues.</span>
+      </div>
+      <div class="lang-list">
+        <div>
+          <div class="lang-row">
+            <span class="lang-name">Français</span>
+            <span class="lang-level-label">C2 — Courant</span>
+          </div>
+          <div class="lang-bar">
+            <div class="lseg on"></div><div class="lseg on"></div><div class="lseg on"></div><div class="lseg on"></div><div class="lseg on"></div>
+          </div>
+        </div>
+        <div>
+          <div class="lang-row">
+            <span class="lang-name">Anglais</span>
+            <span class="lang-level-label">B2 — Intermédiaire</span>
+          </div>
+          <div class="lang-bar">
+            <div class="lseg on"></div><div class="lseg on"></div><div class="lseg on"></div><div class="lseg on"></div><div class="lseg"></div>
+          </div>
+        </div>
+        <div>
+          <div class="lang-row">
+            <span class="lang-name">Arabe</span>
+            <span class="lang-level-label">Langue maternelle</span>
+          </div>
+          <div class="lang-bar">
+            <div class="lseg on"></div><div class="lseg on"></div><div class="lseg on"></div><div class="lseg on"></div><div class="lseg on"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:32px;"></div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="sh" style="margin-bottom:14px;">
+        <span class="sh-word" style="font-size:20px;">Certifications.</span>
+      </div>
+      <ul class="list-plain">
+        <li>Entrepreneuriat</li>
+        <li>Marketing Digital &amp; E-commerce</li>
+        <li>Inbound Marketing &amp; Content Marketing</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-id">Doha Jaafari · UX/UI Designer · 2026</span>
+    <div class="footer-links">
+      <a href="index.html">Portfolio</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a href="mailto:dohajaafari04@gmail.com">Email</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
